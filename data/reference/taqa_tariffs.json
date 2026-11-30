@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "source_document_requested": "02-English.pdf",
+    "source_document_status": "Verified against supplied 2017 Water & Electricity Tariffs booklet; page 2 residential and social, page 3 expat, pages 4–9 other categories.",
+    "comparison_source": "https://www.addc.ae/en-US/residential/Documents/2025%20Tariff%20%28English%29.pdf",
+    "comparison_effective_from": "2025-01-01",
+    "comparison_effective_to": null,
+    "comparison_note": "2017 and 2025 booklets both list national-flat water Green limit at 700 L/day. The 2017 booklet says actual cost is subject to annual change. ADNOC rates are in the 2017 booklet (page 7); they are not listed in the 2025 booklet.",
+    "vat_rate_percent": 5.0,
+    "vat_treatment": "2017 tariff booklet does not state VAT treatment; the 5% figure is separately supplied and should not automatically be added to published rates.",
+    "units": {
+      "electricity_rates": "fils/kWh",
+      "electricity_limits": "kWh/day",
+      "water_rates": "AED/1000 litres (AED/m³)",
+      "water_limits": "litres/day"
+    },
+    "conflicts": {},
+    "unverified_categories": [],
+    "source_document_year": 2017,
+    "source_effective_from": "2017 (exact start date not stated)",
+    "source_effective_to": null,
+    "vat_source": "User-supplied 5%; TAQA supply agreement says VAT applies from 2018-01-01.",
+    "vat_source_url": "https://www.addc.ae/en-US/home/Documents/TAQA_Electricity_and_Water_Supply_Agreement_document_NewEN.pdf"
+  },
+  "residential_national_villa": {
+    "elec_green_limit_kwh_day": 400.0,
+    "elec_green_fils": 6.7,
+    "elec_red_fils": 7.5,
+    "water_green_limit_l_day": 7000.0,
+    "water_green_aed_per_kl": 2.09,
+    "water_red_aed_per_kl": 2.6
+  },
+  "residential_national_flat": {
+    "elec_green_limit_kwh_day": 30.0,
+    "elec_green_fils": 6.7,
+    "elec_red_fils": 7.5,
+    "water_green_limit_l_day": 700.0,
+    "water_green_aed_per_kl": 2.09,
+    "water_red_aed_per_kl": 2.6
+  },
+  "social_national": {
+    "elec_green_limit_kwh_day": 333.0,
+    "elec_green_fils": 0.0,
+    "elec_red_fils": 6.7,
+    "water_green_limit_l_day": 9804.0,
+    "water_green_aed_per_kl": 0.0,
+    "water_red_aed_per_kl": 2.09
+  },
+  "residential_expat_villa": {
+    "elec_green_limit_kwh_day": 200.0,
+    "elec_green_fils": 26.8,
+    "elec_red_fils": 30.5,
+    "water_green_limit_l_day": 5000.0,
+    "water_green_aed_per_kl": 7.84,
+    "water_red_aed_per_kl": 10.41
+  },
+  "residential_expat_flat": {
+    "elec_green_limit_kwh_day": 20.0,
+    "elec_green_fils": 26.8,
+    "elec_red_fils": 30.5,
+    "water_green_limit_l_day": 700.0,
+    "water_green_aed_per_kl": 7.84,
+    "water_red_aed_per_kl": 10.41
+  },
+  "social_expat": {
+    "elec_green_limit_kwh_day": 79.0,
+    "elec_green_fils": 0.0,
+    "elec_red_fils": 26.8,
+    "water_green_limit_l_day": 2801.0,
+    "water_green_aed_per_kl": 0.0,
+    "water_red_aed_per_kl": 7.84
+  },
+  "government": {
+    "elec_fils": 29.4,
+    "water_aed_per_kl": 10.41
+  },
+  "agriculture": {
+    "elec_fils": 4.5,
+    "water_aed_per_kl": 3.13
+  },
+  "industrial": {
+    "water_aed_per_kl": 7.84,
+    "elec_below_1mw_fils": 28.6,
+    "elec_over_1mw_offpeak_fils": 27.0,
+    "elec_over_1mw_peak_fils": 36.6,
+    "peak_window": "10:00-22:00 Jun 1 - Sep 30"
+  },
+  "adnoc_group": {
+    "elec_fils": 28.1,
+    "water_aed_per_kl": 10.41
+  },
+  "commercial": {
+    "elec_fils": 20.0,
+    "water_aed_per_kl": 7.84
+  },
+  "water_unmetered_aed_month": 150.0,
+  "water_tanker_aed_per_kl": 4.0
+}

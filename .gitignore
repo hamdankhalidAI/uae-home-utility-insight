@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pdf
+.weather-cache/
+*.csv
+prototype_readings.csv
+simulated_tests.svg
+.env
+.env.*
+!.env.example
+.DS_Store
+outbox/
