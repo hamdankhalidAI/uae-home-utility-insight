@@ -1,0 +1,65 @@
+[project]
+name = "uae-home-utility-insight"
+version = "0.2.0"
+description = "Review UAE utility bills and explore home energy and water usage."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "certifi>=2026.11.20",
+    "fastapi>=0.136.0",
+    "matplotlib>=3.11.2",
+    "pillow>=13.0.0",
+    "pypdf>=7.2.0",
+    "pypdfium2>=5.15.2",
+    "python-dotenv>=1.2.2",
+    "uvicorn>=0.44.0",
+]
+
+[project.scripts]
+utility-insight = "utility_insight.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app/utility_insight"]
+
+[dependency-groups]
+dev = [
+    "httpx2",
+    "mypy>=1.18",
+    "pytest>=9.2.0",
+    "ruff>=0.15.11",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+src = ["app"]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "N", "RUF", "SIM", "UP"]
+ignore = [
+    "RUF001", # the page uses typographic dashes and quotes on purpose
+    "RUF002",
+    "RUF003",
+    "SIM102", # nested ifs are sometimes clearer
+]
+
+[tool.mypy]
+packages = ["utility_insight"]
+mypy_path = "app"
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+# Matplotlib accepts dates at runtime, but its type hints only allow numbers.
+module = ["utility_insight.reports.overview_chart"]
+disable_error_code = ["arg-type"]
+
+[[tool.mypy.overrides]]
+module = ["pypdfium2.*"]
+ignore_missing_imports = true

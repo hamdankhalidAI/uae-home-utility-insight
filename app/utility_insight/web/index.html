@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UAE Home Utility Insight</title>
+    <link rel="stylesheet" href="/static/vendor/pico.min.css" />
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">⌂</span><span>Home Utility Insight</span>
+        </div>
+        <span class="header-note">Your home, made clearer</span>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="intro">
+        <p class="eyebrow">UAE Home Utility Insight</p>
+        <h1>A clearer view of your utilities.</h1>
+        <p>Understand your bill and make sense of your home’s usage.</p>
+      </div>
+      <div class="journey">
+        <aside class="steps">
+          <p class="steps-title">Your overview</p>
+          <nav class="step-nav" aria-label="Your utility overview">
+            <button type="button" data-go="1" aria-controls="step-1" aria-current="step">
+              <span class="step-num">1</span>Upload bill</button
+            ><button type="button" data-go="2" aria-controls="step-2">
+              <span class="step-num">2</span>Review details</button
+            ><button type="button" data-go="3" aria-controls="step-3">
+              <span class="step-num">3</span>Location &amp; weather</button
+            ><button type="button" data-go="4" aria-controls="step-4">
+              <span class="step-num">4</span>Choose readings</button
+            ><button type="button" data-go="5" aria-controls="step-5">
+              <span class="step-num">5</span>Explore results
+            </button>
+          </nav>
+          <p class="side-note">
+            Your bill stays on this device unless an external service is needed and configured.
+          </p>
+        </aside>
+        <div>
+          <section class="panel" id="step-1" data-step="1" aria-labelledby="title-1">
+            <p class="step-kicker">Step 1 of 5</p>
+            <h2 id="title-1">Upload your utility bill</h2>
+            <p class="lead">
+              Start with a TAQA bill. We’ll bring the important details together for you to review.
+            </p>
+            <div class="upload-zone">
+              <div class="upload-icon" aria-hidden="true">↑</div>
+              <h3>Choose your bill</h3>
+              <p>PDF format</p>
+              <label class="sr-only" for="pdf">Utility bill PDF</label
+              ><input id="pdf" type="file" accept="application/pdf" /><br /><button
+                id="upload"
+                type="button"
+              >
+                Upload and review
+              </button>
+            </div>
+            <p id="message" class="status" aria-live="polite"></p>
+            <div class="privacy">
+              <span aria-hidden="true">◉</span
+              ><span
+                >Your bill is processed locally. If configured, an unreadable page or address crop
+                may be sent to OpenAI for extraction.</span
+              >
+            </div>
+            <div class="bottom-actions">
+              <span class="status">Already have readings? You can skip this step.</span
+              ><button type="button" class="secondary outline" data-go="4">
+                Use meter readings
+              </button>
+            </div>
+          </section>
+          <section class="panel" id="step-2" data-step="2" aria-labelledby="title-2" hidden>
+            <p class="step-kicker">Step 2 of 5</p>
+            <h2 id="title-2">Review your bill</h2>
+            <p class="lead">Check the summary below, then look at any items marked for review.</p>
+            <p id="overviewBadge" class="status">
+              No bill uploaded yet. Go back to upload one, or continue with meter readings.
+            </p>
+            <div class="summary-grid">
+              <div class="metric">
+                <div class="metric-label">Billing period</div>
+                <div class="metric-value" id="statDays">—</div>
+                <div id="statPeriod" class="metric-foot">Upload a bill to begin</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Electricity</div>
+                <div class="metric-value" id="statElectric">—</div>
+                <div class="metric-foot">This billing period</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Water</div>
+                <div class="metric-value" id="statWater">—</div>
+                <div class="metric-foot">This billing period</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Utility charges</div>
+                <div class="metric-value" id="statCharges">—</div>
+                <div class="metric-foot">Current period</div>
+              </div>
+            </div>
+            <div id="results" hidden>
+              <p id="reviewNotice" class="note warn" role="status"></p>
+              <p id="reviewBadge" class="review-state">Review your extracted values</p>
+              <details id="billReview" class="nested">
+                <summary>Review extracted fields and source evidence</summary>
+                <p class="status">
+                  Compare values with the bill. The original extraction stays visible beside your
+                  edits.
+                </p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Reviewed value</th>
+                        <th>Original and evidence</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fields"></tbody>
+                  </table>
+                </div>
+                <div class="actions">
+                  <button id="check" type="button">Reconcile values</button
+                  ><button id="copyBill" type="button" class="secondary outline">
+                    Use reviewed values
+                  </button>
+                </div>
+              </details>
+              <details class="nested">
+                <summary>View reconciliation checks</summary>
+                <div id="checks"></div>
+              </details>
+            </div>
+            <div class="bottom-actions">
+              <button type="button" class="secondary outline" data-go="1">Back</button
+              ><button type="button" data-go="3">Continue to location</button>
+            </div>
+          </section>
+          <section class="panel" id="step-3" data-step="3" aria-labelledby="title-3" hidden>
+            <p class="step-kicker">Step 3 of 5</p>
+            <h2 id="title-3">Confirm your location</h2>
+            <p class="lead">
+              We use the location on your bill to find weather for the same dates as your readings.
+            </p>
+            <label for="place">Place from your bill</label>
+            <div class="actions">
+              <input
+                id="place"
+                placeholder="District or city"
+                style="flex: 1 1 220px; margin: 0"
+              /><button id="lookupLocation" type="button" class="secondary">Find location</button>
+            </div>
+            <p class="status">Your place name is sent to OpenStreetMap to find a match.</p>
+            <label for="locationOptions">Choose a location match</label
+            ><select id="locationOptions">
+              <option value="">Select a match</option>
+            </select>
+            <p id="locationResult" class="status" aria-live="polite"></p>
+            <details class="nested">
+              <summary>View or edit coordinates</summary>
+              <div class="field-grid">
+                <label>Latitude<input id="lat" type="number" step="any" /></label
+                ><label>Longitude<input id="lon" type="number" step="any" /></label
+                ><label>Time zone<input id="tz" placeholder="Asia/Dubai" /></label>
+              </div>
+            </details>
+            <label class="compact-check"
+              ><input id="locationConfirmed" type="checkbox" /> This location and time zone match my
+              readings.</label
+            >
+            <div class="note">
+              Locations may be approximate. Check the area before continuing; Open-Meteo receives
+              the confirmed coordinates and dates.
+            </div>
+            <details class="nested">
+              <summary>Weather dates without readings</summary>
+              <small
+                >The last seven days of your bill are selected by default. Loaded readings take
+                precedence.</small
+              >
+              <div class="field-grid">
+                <label>Start<input id="weatherStart" type="date" /></label
+                ><label>End (inclusive)<input id="weatherEnd" type="date" /></label>
+              </div>
+            </details>
+            <div class="actions">
+              <button id="weather" type="button" class="secondary outline">View weather</button>
+            </div>
+            <div id="weatherResult" class="status" aria-live="polite"></div>
+            <div class="bottom-actions">
+              <button type="button" class="secondary outline" data-go="2">Back</button
+              ><button type="button" data-go="4">Continue to readings</button>
+            </div>
+          </section>
+          <section class="panel" id="step-4" data-step="4" aria-labelledby="title-4" hidden>
+            <p class="step-kicker">Step 4 of 5</p>
+            <h2 id="title-4">Choose your readings</h2>
+            <p class="lead">Use your own hourly meter data, or explore with a simulated week.</p>
+            <details class="choice" id="realChoice">
+              <summary>Upload real meter readings</summary>
+              <p>
+                Use an hourly CSV with timestamp, utility, value, unit and kind.
+                <a href="#csv-help" id="csvHelpLink">See format</a>
+              </p>
+              <label for="csv">Readings CSV</label
+              ><input id="csv" type="file" accept=".csv,text/csv" /><button
+                id="loadCsv"
+                type="button"
+                class="secondary"
+              >
+                Load readings
+              </button>
+              <details id="csv-help" class="nested">
+                <summary>CSV format and units</summary>
+                <small
+                  >Use an hourly ISO timestamp with UTC offset, electricity/water, kWh or Wh / m3 or
+                  L, and interval/cumulative. See README for details. Zero values are valid.</small
+                >
+              </details>
+            </details>
+            <details class="choice" id="simulationChoice">
+              <summary>Generate a simulated week</summary>
+              <p>
+                These readings are synthetic, not observations of your home. A confirmed location is
+                needed for matching weather.
+              </p>
+              <label for="scenario">Choose a scenario</label
+              ><select id="scenario">
+                <option value="none">No injected event</option>
+                <option value="night_water_leak">Nighttime water increase</option>
+                <option value="night_elec_increase">Nighttime electricity increase</option>
+                <option value="both">Both nighttime increases</option>
+                <option value="temperature_increase">Temperature-sensitive increase</option>
+                <option value="party_spike">Evening gathering spike</option>
+              </select>
+              <details class="nested">
+                <summary>Review bill inputs and simulation settings</summary>
+                <div class="field-grid">
+                  <label
+                    >Bill start<input
+                      id="simStart"
+                      placeholder="2025-01-01T00:00:00+04:00" /></label
+                  ><label
+                    >Bill end (exclusive)<input
+                      id="simEnd"
+                      placeholder="2025-01-31T00:00:00+04:00" /></label
+                  ><label>Bill days<input id="periodDays" type="number" min="1" max="366" /></label
+                  ><label
+                    >Electricity (kWh)<input id="simElec" type="number" min="0" step="any" /></label
+                  ><label>Water (m³)<input id="simWater" type="number" min="0" step="any" /></label>
+                </div>
+                <label class="compact-check"
+                  ><input type="checkbox" id="garden" checked /> Include optional 05:00 garden/tank
+                  activity</label
+                >
+              </details>
+              <button id="makePrototype" type="button" class="secondary">Create simulation</button>
+            </details>
+            <p id="readingStatus" class="status" aria-live="polite">
+              No readings loaded. Choose an option above, or continue with your bill alone.
+            </p>
+            <div id="events" class="status"></div>
+            <div class="bottom-actions">
+              <button type="button" class="secondary outline" data-go="3">Back</button
+              ><button type="button" data-go="5">Explore results</button>
+            </div>
+          </section>
+          <section class="panel" id="step-5" data-step="5" aria-labelledby="title-5" hidden>
+            <p class="step-kicker">Step 5 of 5</p>
+            <h2 id="title-5">Explore your results</h2>
+            <p class="lead">
+              See what your readings show, then get a brief explanation and a practical next step.
+            </p>
+            <div class="result-section" id="readings">
+              <h3>Reading insights</h3>
+              <p id="readingResultHint" class="status">
+                Load meter readings or create a simulation to see usage patterns.
+              </p>
+              <div id="resultGraphLinks"></div>
+              <button id="analyze" type="button" class="secondary outline">Analyze readings</button>
+              <div id="analysis" class="analysis"></div>
+            </div>
+            <div class="result-section" id="ai-section">
+              <h3>AI insight</h3>
+              <p id="aiEmpty" class="status">
+                Upload a bill or readings to get a short, useful explanation.
+              </p>
+              <p id="adviceStatus" class="status" aria-live="polite"></p>
+              <div id="adviceResult"></div>
+              <button id="getAdvice" type="button">Get AI insight</button>
+              <details class="nested">
+                <summary>What is shared with OpenAI?</summary>
+                <small
+                  >Summarized usage, reviewed charges, reconciliation and matched weather may be
+                  sent. The PDF, address, account number and meter identifiers are not sent.
+                  Simulations are labeled.</small
+                >
+              </details>
+            </div>
+            <p class="footer-note">
+              Insights are estimates, not an exact bill or diagnosis. Simulated readings are
+              labeled.
+            </p>
+            <div class="bottom-actions">
+              <button type="button" class="secondary outline" data-go="4">Back</button
+              ><button type="button" class="secondary outline" data-go="2">Review your bill</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

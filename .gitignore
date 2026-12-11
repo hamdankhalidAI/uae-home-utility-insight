@@ -11,3 +11,6 @@ simulated_tests.svg
 !.env.example
 .DS_Store
 outbox/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
