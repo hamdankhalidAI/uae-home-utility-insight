@@ -1,0 +1,28 @@
+Your TAQA Distribution account is in credit
+PROPERTY TYPE  Villa
+ISSUE DATE 31 JAN 2025
+=== PAGE ===
+Previous balance -50.00
+You’ve made a payment on 15 Jan 25 – thank you -500.00
+Balance from your previous bill AED -550.00
+Total charges this period AED 530.25
+TOTAL IN CREDIT AED -19.75
+=== PAGE ===
+Electricity
+Up 11%   Your consumption compared to
+Previous reading 01 Jan 25 Current reading 31 Jan 25
+Green band (up to 200 kWh daily) 0.100 1,000.00 - - 3,000.00 300.00
+Red band (Above 200 kWh daily) 0.200 - 4,500.00 30 500.00 100.00
+Total (before VAT) 30 3,500.00 400.00
+VAT at 5% 20.00
+TOTAL INCL VAT AED 420.00
+=== PAGE ===
+Water
+Down 3% Your consumption compared to
+Green band (up to 5 m3 daily) 2.100 500.00 550.00 30 50.00 105.00
+Total (before VAT) 105.00
+VAT at 5% 5.25
+TOTAL INCL VAT AED 110.25
+=== PAGE ===
+Adjustments
+TOTAL AED 0.00
